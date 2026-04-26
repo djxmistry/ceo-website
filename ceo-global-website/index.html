@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C.E.O — Premium Ponmo & Poultry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0a2f1f] text-white overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-emerald-600/30">
+        <div class="max-w-screen-2xl mx-auto px-8 lg:px-16 py-7 flex items-center justify-between">
+            <div class="flex items-center gap-x-5">
+                <div class="w-9 h-9 rounded-2xl bg-emerald-600 flex items-center justify-center">
+                    <span class="text-white text-base font-bold">C.E.O</span>
+                </div>
+                <span class="text-3xl tracking-[-2px] heading-font font-light text-emerald-100">C.E.O</span>
+            </div>
+
+            <nav class="hidden lg:flex gap-x-10 text-sm font-medium">
+                <a href="#products" class="hover:text-emerald-400">Products</a>
+                <a href="#about" class="hover:text-emerald-400">About</a>
+                <button onclick="openOrderModal()" class="hover:text-emerald-400 font-medium">Place Order</button>
+            </nav>
+
+            <button id="hamburger" class="lg:hidden flex flex-col gap-y-1.5">
+                <span class="block w-7 h-px bg-white"></span>
+                <span class="block w-7 h-px bg-white"></span>
+                <span class="block w-7 h-px bg-white"></span>
+            </button>
+
+            <button onclick="openContactModal()" class="hidden md:flex px-10 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl">
+                CONTACT
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0a2f1f] z-[999] hidden flex-col items-center justify-center gap-y-12 text-4xl font-light">
+        <a href="#products" onclick="closeMobileMenu()" class="hover:text-emerald-400">Products</a>
+        <a href="#about" onclick="closeMobileMenu()" class="hover:text-emerald-400">About</a>
+        <button onclick="openOrderModal();closeMobileMenu()" class="mt-8 px-16 py-6 bg-emerald-600 text-white rounded-3xl">Place Order</button>
+    </div>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center relative bg-[#0a2f1f]">
+        <div class="max-w-screen-2xl mx-auto px-8 lg:px-16 pt-32 relative z-10">
+            <h1 class="text-7xl lg:text-[110px] heading-font font-light leading-none text-emerald-100">
+                PREMIUM<br>PONMO & POULTRY
+            </h1>
+            <p class="mt-6 text-3xl text-emerald-300">We keep pushing the limit in quality agriculture</p>
+            <p class="mt-12 max-w-lg text-lg text-emerald-100/80">
+                Led by Babalola Precious Oluwadamilare — Obafemi Awolowo University Student & Founder
+            </p>
+            <div class="mt-16 flex flex-wrap gap-6">
+                <button onclick="openOrderModal()" class="px-14 py-6 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-3xl text-lg">PLACE ORDER</button>
+                <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" class="px-14 py-6 border-2 border-emerald-500 hover:bg-emerald-900/50 rounded-3xl text-lg">BROWSE PRODUCTS</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-32">
+        <div class="max-w-screen-2xl mx-auto px-8 lg:px-16">
+            <h2 class="text-5xl heading-font font-light text-center mb-16 text-emerald-100">Our Premium Products</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Ponmo -->
+                <div class="bg-zinc-900 border border-emerald-700 rounded-3xl overflow-hidden group">
+                    <img src="https://i.ytimg.com/vi/qFtWMd42KPE/hq720.jpg" alt="Premium Ponmo" class="w-full h-80 object-cover transition-all group-hover:scale-105">
+                    <div class="p-10">
+                        <h3 class="text-4xl font-light">Cow Skin (Ponmo)</h3>
+                        <p class="text-emerald-400">Export Grade • Cleaned & Processed</p>
+                        <p class="mt-6 text-gray-300">High-quality cow skin, professionally processed for local and international markets.</p>
+                        <button onclick="openOrderModal('Ponmo')" class="mt-10 w-full py-6 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl">Order Ponmo Now</button>
+                    </div>
+                </div>
+
+                <!-- Poultry -->
+                <div class="bg-zinc-900 border border-emerald-700 rounded-3xl overflow-hidden group">
+                    <img src="https://i.ytimg.com/vi/1d5-oeS62q8/hq720.jpg" alt="Premium Poultry" class="w-full h-80 object-cover transition-all group-hover:scale-105">
+                    <div class="p-10">
+                        <h3 class="text-4xl font-light">Poultry Products</h3>
+                        <p class="text-emerald-400">Fresh • Halal • Premium Quality</p>
+                        <p class="mt-6 text-gray-300">Whole chicken, parts, and processed poultry from trusted farms.</p>
+                        <button onclick="openOrderModal('Poultry')" class="mt-10 w-full py-6 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl">Order Poultry Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-32 bg-zinc-950">
+        <div class="max-w-screen-2xl mx-auto px-8 lg:px-16 text-center">
+            <h2 class="text-5xl heading-font font-light mb-12">Our Story</h2>
+            <div class="max-w-2xl mx-auto text-lg text-emerald-100/80">
+                <p>We specialize in premium cow skin (Ponmo) and poultry products, delivering export-grade quality with integrity.</p>
+                <p class="mt-8">Led by Babalola Precious Oluwadamilare — Obafemi Awolowo University student and passionate agro entrepreneur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-20 border-t border-emerald-800">
+        <div class="max-w-screen-2xl mx-auto px-8 text-center">
+            <p class="text-emerald-400">preciousbabalola543@gmail.com • +234 905 085 9753</p>
+            <p class="mt-4 text-emerald-600">Lagos • London • Dubai • Osun</p>
+            <p class="mt-12 text-xs text-emerald-700">© 2026 C.E.O • All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="order-modal" class="fixed inset-0 bg-black/90 hidden flex items-center justify-center z-[1000]">
+        <div class="modal bg-zinc-950 border border-emerald-700 rounded-3xl max-w-md w-full mx-4 p-12 relative">
+            <button onclick="closeOrderModal()" class="absolute top-8 right-8 text-3xl text-emerald-400">×</button>
+            <h3 class="text-3xl font-light mb-6" id="modal-title">Place Your Order</h3>
+            
+            <div class="space-y-4">
+                <button onclick="sendToWhatsApp()" class="w-full py-6 bg-[#25D366] hover:bg-[#20b557] text-white font-semibold rounded-2xl flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    Order via WhatsApp
+                </button>
+                
+                <button onclick="sendToEmail()" class="w-full py-6 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-envelope text-2xl"></i>
+                    Order via Email
+                </button>
+            </div>
+            
+            <p class="text-xs text-emerald-500 mt-8 text-center">Choose how you want to place your order</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
